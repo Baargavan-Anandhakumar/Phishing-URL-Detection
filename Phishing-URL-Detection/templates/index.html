@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="This website is developed to identify the safety of a URL.">
+  <meta name="keywords" content="phishing url,phishing,cyber security,machine learning,classifier,python">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+    integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+
+  <title>URL detection</title>
+  <style>
+    .video-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+    }
+
+    .video-container video {
+      width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+  </style>
+</head>
+
+<body class="overflow-hidden">
+<div class="video-container">
+  <video autoplay muted loop>
+    <source src="/static/earth_background_video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+  <div class="container mt-5" >
+    <div class="row justify-content-center">
+      <!-- First column for input form -->
+      <div class="col-md-6">
+        <div class="card p-4 shadow-lg">
+          <!-- Form for URL input -->
+          <h2 class="text-center mb-4">PHISHING URL DETECTION</h2>
+          <form action="/" method="post">
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" name='url' id="url" placeholder="Enter URL" required="">
+              <div class="input-group-append">
+                <button type="submit" class="btn btn-primary">Check</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+      <!-- Second column for URL safety information -->
+      <div class="col-md-6">
+        <div class="card p-4 shadow-lg">
+          <!-- URL safety details and buttons -->
+          <h6 class="text-right mb-4"><a href="{{ url }}" target="_blank">{{ url }}</a></h6>
+          <h3 id="prediction" class="text-center"></h3>
+          <!-- Buttons with conditional visibility -->
+          <button class="btn btn-danger btn-block mb-2" id="button2" onclick="window.open('{{url}}')"
+            target="_blank" style="display: none;">Still want to Continue</button>
+          <button class="btn btn-success btn-block" id="button1" onclick="window.open('{{url}}')"
+            target="_blank" style="display: none;">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+    integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
+    integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
+    crossorigin="anonymous"></script>
+
+    <script>
+      const x = '{{xx}}';
+      const num = x * 100;
+      let label;
+  
+      if (x <= 1 && x >= 0.50) {
+          label = "Website is " + num.toFixed(2) + "% safe to use...";
+          document.getElementById("prediction").innerHTML = label;
+          document.getElementById("button1").style.display = "block";
+      } else if (0 <= x && x < 0.50) {
+          label = "Website is " + num.toFixed(2) + "% unsafe to use...";
+          document.getElementById("prediction").innerHTML = label;
+          document.getElementById("button2").style.display = "block";
+      }
+  </script>
+
+</body>
+
+</html>
